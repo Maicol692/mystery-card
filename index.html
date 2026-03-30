@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🖤 juego sorpresa🖤</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- PÁGINA DE INICIO -->
+    <div id="inicio" class="pagina activa">
+        <div class="contenedor-inicio">
+            <div class="corazon-grande">🖤</div>
+            <h1 class="titulo-principal">Hola mi churquita hermosa 💜</h1>
+            <p class="subtitulo">Hoy cumplimos 15 meses juntos asi que te tengo un juego pequeño juego</p>
+            <p class="descripcion">Te amo y siempre te amare, nunca debes preocuparte porque un dia solamente deje de amarte porque nunca va a suceder<br>dale en comenzar para jugar</p>
+            <button class="boton-inicio" onclick="irAlQuiz()">comenzar</button>
+        </div>
+    </div>
+
+    <!-- PÁGINA DE QUIZ -->
+    <div id="quiz" class="pagina">
+        <div class="contenedor-quiz">
+            <div class="encabezado-quiz">
+                <h2 id="titulo-quiz">Prueba de Sumas</h2>
+                <div class="contador-progreso">
+                    <span id="contador">1</span> / <span id="total">5</span>
+                </div>
+            </div>
+
+            <div class="problema">
+                <div class="operacion" id="operacion">5 + 3 = ?</div>
+            </div>
+
+            <div class="entrada-respuesta">
+                <input 
+                    type="number" 
+                    id="respuesta-input" 
+                    placeholder="Tu respuesta..."
+                    onkeypress="if(event.key === 'Enter') verificarRespuesta()"
+                    autofocus
+                >
+                <button class="boton-enviar" onclick="verificarRespuesta()">Enviar ✓</button>
+            </div>
+
+            <div class="retroalimentacion" id="retroalimentacion"></div>
+
+            <div class="barra-progreso">
+                <div class="barra-relleno" id="barra-relleno"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINA DE JUEGO MEMORY -->
+    <div id="memoria" class="pagina">
+        <div class="contenedor-memoria">
+            <div class="titulo-memoria">
+                <h2>🔮 Juego de Misterio 🔮</h2>
+                <p class="puntos-info">Pares encontrados: <span id="pares-encontrados">0</span>/6</p>
+            </div>
+
+            <div class="grid-cartas" id="grid-cartas">
+                <!-- Las cartas se generan con JavaScript -->
+            </div>
+
+            <button class="boton-reiniciar" onclick="reiniciarJuego()">🔄 Jugar de Nuevo</button>
+        </div>
+
+        <!-- MODAL PERSONALIZADO POR PAR -->
+        <div class="modal-par" id="modal-par">
+            <div class="contenido-modal-par">
+                <button class="boton-cerrar-modal" onclick="cerrarModalPar()">✕</button>
+                <div class="emoji-modal">💜</div>
+                <p class="texto-modal" id="texto-modal"></p>
+            </div>
+        </div>
+
+        <!-- MODAL DE VICTORIA FINAL -->
+        <div class="modal-victoria" id="modal-victoria">
+            <div class="contenido-victoria">
+                <div class="celebracion">💜⚡🔮</div>
+                <h2>¡¡GANASTE!! 👑</h2>
+                <p class="mensaje-victoria" id="mensaje-victoria"></p>
+                <button class="boton-victoria" onclick="irAlInicio()">Volver al Inicio ❤️</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
